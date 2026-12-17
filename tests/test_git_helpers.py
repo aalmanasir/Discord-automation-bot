@@ -160,6 +160,18 @@ class TestGitPushValidation(unittest.TestCase):
         with self.assertRaises(ValueError):
             git_push("/repo", branch="bad branch")
 
+    def test_branch_with_double_dot_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            git_push("/repo", branch="foo/../bar")
+
+    def test_branch_bare_double_dot_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            git_push("/repo", branch="..")
+
+    def test_branch_with_consecutive_dots_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            git_push("/repo", branch="a..b")
+
 
 class TestGitPushTimeout(unittest.TestCase):
     """git_push raises TimeoutError when the subprocess times out."""
