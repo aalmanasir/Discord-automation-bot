@@ -45,6 +45,10 @@ def _validate_branch(branch: str) -> None:
             f"Invalid branch '{branch}': must contain only alphanumeric "
             "characters, hyphens, underscores, dots, or forward slashes."
         )
+    if branch.startswith("-"):
+        raise ValueError(
+            f"Branch name must not start with a dash: {branch!r}"
+        )
     if ".." in branch:
         raise ValueError(
             f"Invalid branch '{branch}': must not contain '..'."

@@ -172,6 +172,18 @@ class TestGitPushValidation(unittest.TestCase):
         with self.assertRaises(ValueError):
             git_push("/repo", branch="a..b")
 
+    def test_branch_starting_with_dash_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            git_push("/tmp/r", branch="--force")
+
+    def test_branch_double_dash_delete_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            git_push("/tmp/r", branch="--delete")
+
+    def test_branch_single_dash_flag_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            git_push("/tmp/r", branch="-f")
+
 
 class TestGitPushTimeout(unittest.TestCase):
     """git_push raises TimeoutError when the subprocess times out."""
